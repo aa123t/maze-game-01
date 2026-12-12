@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1518">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Silt Signal — A Maze Expedition</title>
+</head>
+<body>
+  <main class="console">
+    <header class="masthead">
+      <div class="brand"><div class="insignia" aria-hidden="true">◈</div><div><div class="eyebrow">PELAGIC SURVEY DIVISION</div><h1>SILT<span>SIGNAL</span></h1></div></div>
+      <div class="edition"><span>A MAZE EXPEDITION</span><strong>THE DROWNED ARRAY</strong></div>
+      <div class="actions"><button id="sound" aria-pressed="false" title="Toggle synthesized audio">◖ SOUND ON</button><button id="reset" title="Restart your current sector">↻ RETRY SECTOR</button></div>
+    </header>
+    <div class="dashboard">
+      <section class="panel chart" aria-label="Expedition maze">
+        <header class="panelhead"><div><div id="sector" class="eyebrow">SECTOR 01 / 04</div><h2 id="sector-name">The Intake</h2></div><div id="dimensions" class="plate"></div></header>
+        <div class="viewport">
+          <canvas id="maze" width="816" height="442" tabindex="0" aria-label="Maze. Move with WASD or arrow keys; use Space for sonar."></canvas>
+          <div class="verdict" id="verdict" hidden></div>
+          <button id="advance" hidden></button>
+        </div>
+        <footer class="chartfoot"><span><i class="legend diver"></i>Diver</span><span><i class="legend lift"></i>Exit lift</span><span><i class="legend ink"></i>Surveyed</span><span class="coordinate" id="coordinate"></span></footer>
+      </section>
+      <aside class="instruments" aria-label="Field instruments">
+        <section class="panel telemetry" aria-label="Run statistics">
+          <div class="eyebrow heading"><i></i> FIELD TELEMETRY <span>01</span></div>
+          <div class="numbers"><div><small>ELAPSED</small><strong id="timer">00:00</strong></div><div><small>STEPS</small><strong id="steps">000</strong></div><div><small>MAPPED</small><strong id="percent">0%</strong></div></div>
+          <div class="oxygen"><span>O₂ RESERVE</span><strong id="air"></strong></div><div class="meter" role="meter" aria-label="Oxygen reserve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="air-bar"></div></div>
+        </section>
+        <section class="panel trace" aria-label="Minimap">
+          <div class="eyebrow heading"><i></i> TRACE MAP <span>02</span></div>
+          <canvas id="minimap" width="308" height="104" aria-label="Surveyed corridors and current position"></canvas>
+          <div class="trace-foot"><span>▦ LOCAL SURVEY</span><span id="objective">FIND THE EXIT LIFT</span></div>
+        </section>
+        <section class="panel loadout" aria-label="Tools">
+          <div class="eyebrow heading"><i></i> DIVE KIT <span>03</span></div>
+          <button class="tool" data-tool="sonar"><kbd>1</kbd><span><b>Sonar</b><small>Scan the silt · Space</small></span><strong id="sonar"></strong></button>
+          <button class="tool" data-tool="break"><kbd>2</kbd><span><b>Seam cutter</b><small>Open a wall on next move</small></span><strong id="break"></strong></button>
+          <button class="tool" data-tool="air"><kbd>3</kbd><span><b>Spare air</b><small>Refill your oxygen</small></span><strong id="spare"></strong></button>
+        </section>
+      </aside>
+    </div>
+    <footer class="statusbar"><div role="status" id="status"></div><div class="hint"><kbd>WASD</kbd> <kbd>↑←↓→</kbd> <span>or click an adjacent cell</span></div></footer>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
